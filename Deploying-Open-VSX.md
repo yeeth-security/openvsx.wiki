@@ -987,7 +987,7 @@ Maximum amount of VS Code adapter extensionquery results to keep in cache. Does 
 
 ### Extension Scanning
 
-Extension scanning validates extensions at publish time. See the [Extension Scanning](./Extension-Scanning) page for a full guide.
+Extension scanning validates extensions at publish time. See the [Extension Scanning](./Extension-Scanning) page for publisher-facing documentation.
 
 | Property      | `ovsx.scanning.enabled`
 |---------------|-----------------------------------
@@ -1022,21 +1022,21 @@ Maximum number of ZIP entries to process.
 | Type          | boolean
 | Default       | `false`
 
-Enable secret detection scanning. See [Secret Detection](./Extension-Scanning#secret-detection) for all properties.
+Enable secret detection scanning. See `SecretDetectorConfig.java` for all properties.
 
 | Property      | `ovsx.scanning.blocklist-check.enabled`
 |---------------|-----------------------------------
 | Type          | boolean
 | Default       | `false`
 
-Enable blocklist checking. See [Blocklist Check](./Extension-Scanning#blocklist-check) for all properties.
+Enable blocklist checking. See `BlocklistCheckConfig.java` for all properties.
 
 | Property      | `ovsx.scanning.similarity.enabled`
 |---------------|-----------------------------------
 | Type          | boolean
 | Default       | `true`
 
-Enable namespace similarity checking. See [Namespace Similarity](./Extension-Scanning#namespace-similarity) for all properties.
+Enable namespace similarity checking. See `SimilarityConfig.java` for all properties.
 
 ### Personal Access Token
 
