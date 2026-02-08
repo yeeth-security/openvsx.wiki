@@ -252,7 +252,7 @@ ovsx:
     secret-detection:
       enabled: true
       enforced: true
-      required: true
+      required: false
     blocklist-check:
       enabled: true
       enforced: true
