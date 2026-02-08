@@ -159,7 +159,6 @@ ovsx:
 | `ovsx.scanning.blocklist-check.required` | boolean | `true` | Block publishing if the check errors. |
 | `ovsx.scanning.blocklist-check.user-message` | string | `Extension blocked due to policy violation` | Error message shown to the publisher. |
 
-File hashes are checked in parallel for performance.
 
 ---
 
