@@ -8,27 +8,52 @@ The dashboard is available in the web UI at **Admin Dashboard > Extension Scans*
 
 - **Scan list** — Browse all extension scans with filtering by status, namespace, and date range.
 - **Scan details** — View threats and validation failures found in each scan.
-- **Admin decisions** — Approve, reject, or quarantine extensions based on scan findings.
+- **Admin decisions** — Allow or block quarantined extensions.
 - **File decisions** — Block or allow individual files by SHA256 hash. Blocked files feed into the [Blocklist Check](./Extension-Scanning#blocklist-check).
-- **Scan statistics** — Overview counts of scans by status.
+- **Scan statistics** — Overview counts of scans by status and admin decisions.
 
 ### Scan Statuses
 
+Each scan progresses through a lifecycle:
+
 | Status | Meaning |
 |--------|---------|
-| `PENDING` | Scan is queued but not yet started. |
-| `IN_PROGRESS` | Scan is currently running. |
-| `COMPLETED` | Scan finished successfully. |
-| `FAILED` | Scan encountered an error. |
-| `QUARANTINED` | Extension flagged and downloads disabled pending review. |
+| `STARTED` | Scan has been initiated. |
+| `VALIDATING` | Extension is undergoing publish checks (similarity, secrets, blocklist). |
+| `SCANNING` | Extension is being scanned by external scanners (e.g., antivirus). |
+| `PASSED` | Extension passed all checks and is published. |
+| `REJECTED` | Extension failed an enforced check and was rejected automatically. |
+| `QUARANTINED` | Extension flagged for admin review. Downloads disabled until decided. |
+| `ERRORED` | An error occurred during the scan process. |
+
+Terminal states are `PASSED`, `REJECTED`, `QUARANTINED`, and `ERRORED`. No further automatic transitions happen after these.
+
+### Scan Statistics
+
+The `/admin/scans/counts` endpoint returns counts grouped by scan status and admin decisions:
+
+| Counter | Source |
+|---------|--------|
+| `STARTED` | Scans in `STARTED` status. |
+| `VALIDATING` | Scans in `VALIDATING` status. |
+| `SCANNING` | Scans in `SCANNING` status. |
+| `PASSED` | Scans in `PASSED` status. |
+| `QUARANTINED` | Scans in `QUARANTINED` status. |
+| `AUTO_REJECTED` | Scans in `REJECTED` status (automatically rejected by an enforced check). |
+| `ERROR` | Scans in `ERRORED` status. |
+| `ALLOWED` | Quarantined scans that an admin decided to allow. |
+| `BLOCKED` | Quarantined scans that an admin decided to block. |
+| `NEEDS_REVIEW` | Quarantined scans without a decision yet (`QUARANTINED - ALLOWED - BLOCKED`). |
 
 ### Admin Decision Workflow
 
-1. Review the scan details for a flagged extension.
+Admin decisions apply **only** to scans in `QUARANTINED` status. Each scan can have at most one decision.
+
+1. Review the scan details for a quarantined extension.
 2. Check the listed threats and validation failures.
-3. Choose an action:
-   - **Allow** — Mark the extension as safe. Downloads remain enabled.
-   - **Block** — Disable downloads until further review.
+3. Choose one of two actions:
+   - **Allow** — The extension is activated and published. The scan status changes to `PASSED`. File hashes from enforced threats are added to the allow list.
+   - **Block** — The extension remains inactive. File hashes from enforced threats are added to the block list for future publishes.
 
 ---
 
