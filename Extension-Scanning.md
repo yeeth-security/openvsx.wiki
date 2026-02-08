@@ -44,7 +44,6 @@ This check scans your extension's files for patterns that look like leaked secre
 const TEST_KEY = "not-a-real-key-just-for-tests"; // secret-detector:ignore
 ```
 
-- Make sure binary files and minified bundles are not flagged. The scanner automatically skips binary files and very long lines (minified code).
 
 ---
 
