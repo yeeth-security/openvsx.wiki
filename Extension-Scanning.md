@@ -57,7 +57,6 @@ This check compares SHA256 hashes of files inside your extension against a list 
 
 **How to fix it:**
 
-- The error message will identify the blocked file. Remove it from your extension package and publish again.
 - If you believe the block is a mistake, contact the registry operator.
 
 ---
